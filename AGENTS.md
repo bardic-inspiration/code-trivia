@@ -117,10 +117,12 @@ PRs land by **squash merge**, so the PR title becomes the commit subject on
 
 | Task | Command |
 |---|---|
-| Install | `{{INSTALL_CMD}}` |
-| **Check — the gate** | `{{CHECK_CMD}}` |
-| Run one test, or a few | `{{TEST_CMD}}` |
-| Run the project | `{{RUN_CMD}}` |
+| Install | `npm ci` |
+| **Check — the gate** | `npm run check` |
+| Run one test, or a few | `npx vitest run tests/engine.test.ts` |
+| Run the project | `npm run dev` (then open the printed URL) |
+| Generate snippets for new problems | `npm run snippets` |
+| Verify every snippet against its source (needs network) | `npm run snippets -- --verify` |
 
 `check` runs everything a change must pass — lint, format check, typecheck,
 tests, whatever the stack has — and never modifies files. CI runs the same

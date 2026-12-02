@@ -1,0 +1,36 @@
+#define IS_SMALL_INT(ival) (-_PY_NSMALLNEGINTS <= (ival) && (ival) < _PY_NSMALLPOSINTS)
+// ...
+static PyObject *
+get_small_int(sdigit ival)
+{
+    assert(IS_SMALL_INT(ival));
+    return (PyObject *)&_PyLong_SMALL_INTS[_PY_NSMALLNEGINTS + ival];
+}
+
+static PyLongObject *
+maybe_small_long(PyLongObject *v)
+{
+    if (v && _PyLong_IsCompact(v)) {
+        stwodigits ival = medium_value(v);
+        if (IS_SMALL_INT(ival)) {
+            _Py_DECREF_INT(v);
+            return (PyLongObject *)get_small_int((sdigit)ival);
+        }
+    }
+    return v;
+}
+// ...
+PyObject *
+PyLong_FromLong(long ival)
+{
+    PyLongObject *v;
+    unsigned long abs_ival, t;
+    int ndigits;
+
+    /* Handle small and medium cases. */
+    if (IS_SMALL_INT(ival)) {
+        return get_small_int((sdigit)ival);
+    }
+    if (-(long)PyLong_MASK <= ival && ival <= (long)PyLong_MASK) {
+        return _PyLong_FromMedium((sdigit)ival);
+    }

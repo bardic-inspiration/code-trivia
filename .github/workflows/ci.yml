@@ -23,10 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # TEMPLATE: once there's code, replace the step below with:
-      #   1. toolchain setup, version pinned, with caching
-      #      (e.g. actions/setup-node with node-version-file and cache: npm)
-      #   2. install from the lockfile (e.g. `npm ci`)
-      #   3. the check command (e.g. `npm run check`)
-      - name: Gate not wired yet
-        run: echo "::warning::No check command yet — see TEMPLATE.md, Adopting."
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run check

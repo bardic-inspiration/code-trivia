@@ -1,0 +1,23 @@
+/** Cache the hash code for the string */
+private int hash; // Default to 0
+
+/**
+ * Cache if the hash has been calculated as actually being zero, enabling
+ * us to avoid recalculating this.
+ */
+private boolean hashIsZero; // Default to false;
+// ...
+public int hashCode() {
+    // ...
+    int h = hash;
+    if (h == 0 && !hashIsZero) {
+        h = isLatin1() ? StringLatin1.hashCode(value)
+                       : StringUTF16.hashCode(value);
+        if (h == 0) {
+            hashIsZero = true;
+        } else {
+            hash = h;
+        }
+    }
+    return h;
+}
