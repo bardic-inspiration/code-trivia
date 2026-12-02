@@ -19,7 +19,7 @@ added by the PR that acted on it. Newest first. How and when to add one:
 
 ## D-9 — Publish the game as a private claude.ai artifact
 
-`2026-12-02` · PR pending · Accepted
+`2026-12-02` · #1 · Accepted
 
 **Decision:** The built single-file page is published as a claude.ai
 artifact, declaring the `db` and `user` capabilities for saved progress.
@@ -35,7 +35,7 @@ plain static HTML, so Pages remains an option.
 
 ## D-8 — Ask what, how, why in order, revealing each answer at once
 
-`2026-12-02` · PR pending · Accepted
+`2026-12-02` · #1 · Accepted
 
 **Decision:** The three questions are asked one at a time, always what → how
 → why, with one guess each. Each guess is marked right or wrong immediately
@@ -51,7 +51,7 @@ leak answers to another, and it's crowded on a phone.
 
 ## D-7 — Preact, TypeScript and Vite, built to one HTML file
 
-`2026-12-02` · PR pending · Accepted
+`2026-12-02` · #1 · Accepted
 
 **Decision:** A static single-page app in Preact and TypeScript, bundled by
 Vite with `vite-plugin-singlefile`, highlighted with highlight.js. `check`
@@ -66,7 +66,7 @@ problem, settings and exhausted views); React (larger for no benefit here).
 
 ## D-6 — Save progress locally and to the artifact's per-viewer store
 
-`2026-12-02` · PR pending · Accepted
+`2026-12-02` · #1 · Accepted
 
 **Decision:** Every change saves to `localStorage`; when running as an
 artifact it also saves to `data/users/<id>/progress`. On load the copy with
@@ -83,7 +83,7 @@ ambiguous for XP and streaks; newest-wins is predictable.
 
 ## D-5 — When a level runs out, auto mode moves to the nearest level
 
-`2026-12-02` · PR pending · Accepted
+`2026-12-02` · #1 · Accepted
 
 **Decision:** In auto mode, if no new problems remain at your level, the game
 serves the nearest level that has some, preferring harder, with a notice. In
@@ -99,7 +99,7 @@ easier problems first (they don't count toward progress).
 
 ## D-4 — Problems use verbatim snippets pinned to commits
 
-`2026-12-02` · PR pending · Accepted
+`2026-12-02` · #1 · Accepted
 
 **Decision:** Each problem names a GitHub repo, full commit SHA, path and line
 ranges. `npm run snippets` copies the snippet from that source;
@@ -116,7 +116,7 @@ which is a giveaway.
 
 ## D-3 — XP and multiplier numbers
 
-`2026-12-02` · PR pending · Accepted
+`2026-12-02` · #1 · Accepted
 
 **Decision:** A correct guess earns `10 × difficulty × multiplier`. The
 multiplier rises by 0.5 for every 3 correct in a row, capped at ×3, and resets
@@ -135,7 +135,7 @@ skip levels).
 
 ## D-2 — Progression by XP, calibrated to ~30 problems at ~90%
 
-`2026-12-02` · PR pending · Accepted
+`2026-12-02` · #1 · Accepted
 
 **Decision:** Auto difficulty follows a level that rises when level XP fills
 a bar sized so about 30 problems at about 90% correct clears it. Lower
@@ -152,7 +152,7 @@ accuracy gate on top is an open question in `SPEC.md`.
 
 ## D-1 — Adopt the lite template for this project
 
-`2026-12-02` · PR pending · Accepted
+`2026-12-02` · #1 · Accepted
 
 **Decision:** This repository started from the lite agent-project template.
 Its own decision log, which recorded how the template was built, was cleared
