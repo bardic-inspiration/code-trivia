@@ -1,0 +1,19 @@
+macro_rules! acquire {
+    ($x:expr) => {
+        atomic::fence(Acquire)
+    };
+}
+    // ...
+    fn drop(&mut self) {
+        // ...
+        if self.inner().strong.fetch_sub(1, Release) != 1 {
+            return;
+        }
+
+        // ...
+        acquire!(self.inner().strong);
+        // ...
+        unsafe {
+            self.drop_slow();
+        }
+    }

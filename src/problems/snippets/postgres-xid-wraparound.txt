@@ -1,0 +1,12 @@
+bool
+TransactionIdPrecedes(TransactionId id1, TransactionId id2)
+{
+	// ...
+	int32		diff;
+
+	if (!TransactionIdIsNormal(id1) || !TransactionIdIsNormal(id2))
+		return (id1 < id2);
+
+	diff = (int32) (id1 - id2);
+	return (diff < 0);
+}

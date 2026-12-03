@@ -1,5 +1,4 @@
-# Stack-agnostic baseline. Add the toolchain's own entries
-# (dependency directories, caches, build output specific to the toolchain).
+# Stack-agnostic baseline plus the Node toolchain.
 
 # Build / test output
 dist/
@@ -19,3 +18,6 @@ coverage/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Node
+node_modules/

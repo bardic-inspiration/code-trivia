@@ -1,0 +1,6 @@
+dist
+node_modules
+coverage
+package-lock.json
+# Markdown keeps its own hand-written style (see AGENTS.md "Documentation style").
+*.md

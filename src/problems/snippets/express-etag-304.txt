@@ -1,0 +1,41 @@
+// determine if ETag should be generated
+var etagFn = app.get('etag fn')
+var generateETag = !this.get('ETag') && typeof etagFn === 'function'
+
+// populate Content-Length
+var len
+if (chunk !== undefined) {
+  if (Buffer.isBuffer(chunk)) {
+    // get length of Buffer
+    len = chunk.length
+  } else if (!generateETag && chunk.length < 1000) {
+    // just calculate length when no ETag + small chunk
+    len = Buffer.byteLength(chunk, encoding)
+  } else {
+    // convert chunk to Buffer and calculate
+    chunk = Buffer.from(chunk, encoding)
+    encoding = undefined;
+    len = chunk.length
+  }
+
+  this.set('Content-Length', len);
+}
+
+// populate ETag
+var etag;
+if (generateETag && len !== undefined) {
+  if ((etag = etagFn(chunk, encoding))) {
+    this.set('ETag', etag);
+  }
+}
+
+// freshness
+if (req.fresh) this.statusCode = 304;
+
+// strip irrelevant headers
+if (204 === this.statusCode || 304 === this.statusCode) {
+  this.removeHeader('Content-Type');
+  this.removeHeader('Content-Length');
+  this.removeHeader('Transfer-Encoding');
+  chunk = '';
+}
